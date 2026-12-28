@@ -1,129 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EpiModelConcepts — Epidemic Modeling for Teaching and Research</title>
-  <meta name="description" content="Interactive epidemic modeling concepts and tools. Phenomenological models, statistical models, differential equations, R0, serial interval — with real outbreak data and three-layer interpretations.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EpiModelConcepts</title>
+<meta name="description" content="Learn epidemic models in the browser: SIR and SEIR, growth curves and statistical models, with worked explanations and R code.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b64be'/><path d='M4 25c7 0 7-17 12-17s5 17 12 17' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-<header class="site-header">
-  <a href="index.html" class="logo">Epi<span>ModelConcepts</span></a>
-  <nav class="site-nav">
-    <a href="https://rajsubediresearch.github.io" target="_blank">← Main site</a>
-    <a href="index.html" class="active">EpiModelConcepts</a>
-    <a href="concepts.html">Core concepts</a>
-    <a href="phenomenological.html">Phenomenological</a>
-    <a href="statistical.html">Statistical</a>
-    <a href="sir_explorer.html">SIR/SEIR Explorer</a>
-  </nav>
-</header>
-
-<main class="page-wrap">
-  <div class="page-hero">
-    <h1>EpiModelConcepts</h1>
-    <p>Interactive epidemic modeling concepts for teaching and research. Explore growth curve models, statistical count models, and compartmental models through simulation — adjust parameters, run instantly, and understand every result through plain-language interpretations. No R, no installation, runs entirely in the browser.</p>
-  </div>
-
-  <!-- Module cards -->
-  <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:2rem">
-
-    <a href="concepts.html" style="text-decoration:none">
-      <div class="card" style="cursor:pointer;transition:border-color 0.15s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor=''">
-        <div style="display:flex;align-items:flex-start;gap:16px">
-          <div style="font-size:28px;line-height:1">📐</div>
-          <div>
-            <div style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px">Core concepts</div>
-            <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:10px">Differential equations, R₀ and Rₜ, serial interval, generation time, doubling time, herd immunity threshold, model taxonomy, and a full glossary. Includes an interactive SIR explorer.</div>
-            <div style="display:flex;flex-wrap:wrap;gap:5px">
-              <span class="tag" style="background:var(--accent-bg);border-color:var(--accent);color:var(--accent-text);font-size:10px;padding:2px 8px;border-radius:20px;border:0.5px solid;font-weight:500">DE primer</span>
-              <span class="tag" style="background:var(--accent-bg);border-color:var(--accent);color:var(--accent-text);font-size:10px;padding:2px 8px;border-radius:20px;border:0.5px solid;font-weight:500">R₀ / Rₜ</span>
-              <span class="tag" style="background:var(--accent-bg);border-color:var(--accent);color:var(--accent-text);font-size:10px;padding:2px 8px;border-radius:20px;border:0.5px solid;font-weight:500">SIR explorer</span>
-              <span class="tag" style="background:var(--accent-bg);border-color:var(--accent);color:var(--accent-text);font-size:10px;padding:2px 8px;border-radius:20px;border:0.5px solid;font-weight:500">Glossary</span>
-            </div>
-          </div>
-          <span style="font-size:18px;color:var(--text-tertiary);align-self:center;margin-left:auto">→</span>
-        </div>
-      </div>
-    </a>
-
-    <a href="phenomenological.html" style="text-decoration:none">
-      <div class="card" style="cursor:pointer;transition:border-color 0.15s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor=''">
-        <div style="display:flex;align-items:flex-start;gap:16px">
-          <div style="font-size:28px;line-height:1">📈</div>
-          <div>
-            <div style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px">Phenomenological models</div>
-            <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:10px">Interactive simulator for growth curve models — Exponential, GGM, Logistic, Richards, Gompertz, and GRM. Adjust parameter sliders, explore example presets, and see live incidence and cumulative curves update instantly. Auto-generated plain-language interpretation for every simulation.</div>
-            <div style="display:flex;flex-wrap:wrap;gap:5px">
-              <span class="tag" style="background:var(--success-bg);border-color:var(--success-text);color:var(--success-text);font-size:10px;padding:2px 8px;border-radius:20px;border:0.5px solid;font-weight:500">Logistic</span>
-              <span class="tag" style="background:var(--success-bg);border-color:var(--success-text);color:var(--success-text);font-size:10px;padding:2px 8px;border-radius:20px;border:0.5px solid;font-weight:500">Richards</span>
-              <span class="tag" style="background:var(--success-bg);border-color:var(--success-text);color:var(--success-text);font-size:10px;padding:2px 8px;border-radius:20px;border:0.5px solid;font-weight:500">GRM</span>
-              <span class="tag" style="background:var(--success-bg);border-color:var(--success-text);color:var(--success-text);font-size:10px;padding:2px 8px;border-radius:20px;border:0.5px solid;font-weight:500">GGM</span>
-              <span class="tag" style="background:var(--success-bg);border-color:var(--success-text);color:var(--success-text);font-size:10px;padding:2px 8px;border-radius:20px;border:0.5px solid;font-weight:500">Model nesting</span>
-            </div>
-          </div>
-          <span style="font-size:18px;color:var(--text-tertiary);align-self:center;margin-left:auto">→</span>
-        </div>
-      </div>
-    </a>
-
-    <a href="statistical.html" style="text-decoration:none">
-      <div class="card" style="cursor:pointer;transition:border-color 0.15s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor=''">
-        <div style="display:flex;align-items:flex-start;gap:16px">
-          <div style="font-size:28px;line-height:1">🧮</div>
-          <div>
-            <div style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px">Statistical models</div>
-            <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:10px">Interactive simulator for statistical epidemic count models — Poisson GLM, Negative Binomial GLM, Log-linear, ARIMA, and GAM. Generate synthetic epidemic data, visualise observed counts against the true mean, and explore how each model's assumptions shape what it sees.</div>
-            <div style="display:flex;flex-wrap:wrap;gap:5px">
-              <span class="tag" style="background:var(--warn-bg);border-color:var(--warn-text);color:var(--warn-text);font-size:10px;padding:2px 8px;border-radius:20px;border:0.5px solid;font-weight:500">Poisson GLM</span>
-              <span class="tag" style="background:var(--warn-bg);border-color:var(--warn-text);color:var(--warn-text);font-size:10px;padding:2px 8px;border-radius:20px;border:0.5px solid;font-weight:500">Negative Binomial</span>
-              <span class="tag" style="background:var(--warn-bg);border-color:var(--warn-text);color:var(--warn-text);font-size:10px;padding:2px 8px;border-radius:20px;border:0.5px solid;font-weight:500">ARIMA</span>
-              <span class="tag" style="background:var(--warn-bg);border-color:var(--warn-text);color:var(--warn-text);font-size:10px;padding:2px 8px;border-radius:20px;border:0.5px solid;font-weight:500">GAM</span>
-            </div>
-          </div>
-          <span style="font-size:18px;color:var(--text-tertiary);align-self:center;margin-left:auto">→</span>
-        </div>
-      </div>
-    </a>
-
-    <a href="sir_explorer.html" style="text-decoration:none">
-      <div class="card" style="cursor:pointer;transition:border-color 0.15s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor=''">
-        <div style="display:flex;align-items:flex-start;gap:16px">
-          <div style="font-size:28px;line-height:1">🔬</div>
-          <div>
-            <div style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px">SIR / SEIR Explorer</div>
-            <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:10px">Interactive compartmental model simulator. Choose from SI, SIR, SEIR, SEIR with vital dynamics, or SEIR with waning immunity. Adjust parameters and initial conditions, run RK4 simulations, and get auto-generated plain-language interpretations of key quantities — R₀, peak timing, final size, endemic equilibrium, and recurrent waves.</div>
-            <div style="display:flex;flex-wrap:wrap;gap:5px">
-              <span class="tag" style="background:var(--accent-bg);border-color:var(--accent);color:var(--accent-text);font-size:10px;padding:2px 8px;border-radius:20px;border:0.5px solid;font-weight:500">SIR / SEIR</span>
-              <span class="tag" style="background:var(--accent-bg);border-color:var(--accent);color:var(--accent-text);font-size:10px;padding:2px 8px;border-radius:20px;border:0.5px solid;font-weight:500">Vital dynamics</span>
-              <span class="tag" style="background:var(--accent-bg);border-color:var(--accent);color:var(--accent-text);font-size:10px;padding:2px 8px;border-radius:20px;border:0.5px solid;font-weight:500">Waning immunity</span>
-              <span class="tag" style="background:var(--accent-bg);border-color:var(--accent);color:var(--accent-text);font-size:10px;padding:2px 8px;border-radius:20px;border:0.5px solid;font-weight:500">R₀ &amp; endemic equilibrium</span>
-            </div>
-          </div>
-          <span style="font-size:18px;color:var(--text-tertiary);align-self:center;margin-left:auto">→</span>
-        </div>
-      </div>
-    </a>
-
-  </div>
-
-  <div class="info-box" style="margin-top:1.5rem">
-    <strong>Part of the rajsubediresearch open-source toolkit</strong> ·
-    <a href="https://rajsubediresearch.github.io/epitables/" style="color:var(--accent-text)">EpiTables</a> (2×2 table analysis) ·
-    <a href="https://rajsubediresearch.github.io/age-standardization-dashboard/" style="color:var(--accent-text)">Age Standardization Dashboard</a> ·
-    <a href="https://rajsubediresearch.github.io/dag-builder/" style="color:var(--accent-text)">DAG Builder</a>
-  </div>
+<header></header>
+<main class="read">
+<h1>Learn epidemic models by changing them</h1>
+<p>Move a slider and see what happens to the epidemic, with the result explained in words. For students, and for teaching. Everything runs in your browser.</p>
+<ul class="pages">
+<li><a href="concepts.html"><b>Concepts</b>R₀ and Rₜ, herd immunity, generation time, doubling time, and which kind of model answers which question</a></li>
+<li><a href="sir_explorer.html"><b>SIR and SEIR</b>How infection moves through a population: recovery, latent period, births, fading immunity and vaccination</a></li>
+<li><a href="phenomenological.html"><b>Growth curves</b>Exponential to generalized Richards. Then fit them to simulated outbreaks and see how far a forecast can be trusted</a></li>
+<li><a href="statistical.html"><b>Statistical models</b>Fit Poisson, negative binomial, ARIMA and smooth curves to the same counts, and compare their forecasts</a></li>
+</ul>
+<p>New to this? Start with Concepts, then SIR.</p>
+<h2>For your own data</h2>
+<ul>
+<li><a href="https://rajsubediresearch.github.io/StatFitForecast/">StatFitForecast</a>: fit and score statistical forecasting models</li>
+<li><a href="https://rajsubediresearch.github.io/biostat-explorer/">BioStat Explorer</a>: Table 1, group comparisons and regression</li>
+<li><a href="https://rajsubediresearch.github.io/epibyhand-app/">epibyhand</a>: epidemiologic measures with every step shown</li>
+<li><a href="https://github.com/rajsubediresearch/GrowthFit.jl">GrowthFit.jl</a>: growth-curve fitting in Julia</li>
+</ul>
 </main>
-
-<footer class="site-footer">
-  EpiModelConcepts — interactive epidemic modeling concepts ·
-  <a href="https://github.com/rajsubediresearch/epimodelconcepts" target="_blank">GitHub</a> ·
-  Built by <a href="https://rajsubediresearch.github.io" target="_blank">Raj Subedi</a>, Georgia State University
-</footer>
-
+<footer></footer>
+<script src="js/ui.js" defer></script>
 </body>
 </html>

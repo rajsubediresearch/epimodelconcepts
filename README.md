@@ -1,70 +1,36 @@
 # EpiModelConcepts
 
-Interactive epidemic modeling concepts for teaching and research. Runs entirely in the browser — no R, no server, no installation.
+Learn epidemic models in the browser by changing them. Each result is explained in words, with the R code that gives the same answer.
 
-**Live site:** https://rajsubediresearch.github.io/epimodelconcepts
-
----
-
-## Modules
+**Open: https://rajsubediresearch.github.io/epimodelconcepts/**
 
 | Page | What it covers |
 |---|---|
-| `concepts.html` | Differential equations primer, R₀/Rₜ calculator, serial interval, generation time, doubling time, herd immunity threshold, model taxonomy, glossary, interactive SIR explorer |
-| `phenomenological.html` | Interactive simulator for growth curve models — Exponential, GGM, Logistic, Richards, Gompertz, GRM. Parameter sliders, example presets, live incidence/cumulative curves, key quantities (peak time, final size, doubling time), auto-generated plain-language interpretation, model nesting hierarchy |
-| `statistical.html` | Interactive simulator for statistical epidemic count models — Poisson GLM, Negative Binomial GLM, Log-linear OLS, ARIMA, GAM. Seeded random simulation with observed counts and true mean, key properties (dispersion, autocorrelation), auto-interpretation, model specification reference |
-| `sir_explorer.html` | Interactive compartmental model simulator — SI, SIR, SEIR, SEIR with vital dynamics, SEIR with waning immunity. RK4 solver. Parameter presets. Key quantities (R₀, peak, final size, endemic equilibrium). Auto-generated plain-language interpretation |
+| Concepts | R₀ and Rₜ, herd immunity, generation time and serial interval, growth and doubling time, choosing a kind of model, glossary, sources |
+| SIR and SEIR | SI, SIR, SEIR, births and deaths, waning immunity, vaccination |
+| Growth curves | Exponential, GGM, logistic, GLM, Richards, GRM and Gompertz. Fitting, forecasting, bootstrap intervals, and how much data the estimates need |
+| Statistical models | Poisson, negative binomial, log-linear, ARIMA and spline models fitted to the same simulated counts, with forecasts scored against held-back data |
 
----
+All data are simulated, so the right answer is known. For your own data see [StatFitForecast](https://rajsubediresearch.github.io/StatFitForecast/) and [GrowthFit.jl](https://github.com/rajsubediresearch/GrowthFit.jl).
 
-## Design principles
+## Run it locally
 
-- **Simulation-first** — adjust parameters, run, and see what happens immediately; no data required
-- **Auto-interpretation** — every simulation produces plain-language explanation of what the parameter values mean and when each model is appropriate
-- **Model hierarchy** — explicit nesting relationships shown (GRM nests Richards nests Logistic; GGM nests Exponential)
-- **Example presets** — disease-specific scenarios (Ebola-like, measles, influenza) as starting points
-- **No backend** — pure HTML + CSS + JS; all computation in browser
-- **Teaching + reference combined** — suitable for MPH homework, graduate seminars, and practitioner reference
+Open `index.html`. There is no build step and nothing to install.
 
----
+`js/epi.js` holds the calculations, `js/stats.js` the regression code (shared with [BioStat Explorer](https://github.com/rajsubediresearch/biostat-explorer)), `js/rcode.js` the R code shown on the pages, and one script per page draws the rest.
 
-## Technical stack
+## Tests
 
-- `css/style.css` — shared theme, dark mode included
-- Plotly.js (CDN) — all interactive charts
+`node tests/run.js` compares 531 numbers with R (deSolve, `glm`, `glm.nb`, `lm`, `arima`) and checks known results, such as the final size of an epidemic. After changing a calculation:
 
----
-
-## Deploy to GitHub Pages
-
-```bash
-git init
-git add .
-git commit -m "initial commit"
-git remote add origin https://github.com/rajsubediresearch/epimodelconcepts.git
-git push -u origin main
+```
+node tests/run.js --emit
+Rscript tests/make_reference.R
+node tests/run.js
 ```
 
-Settings → Pages → Source: `main` / `root` → Save.
+## Citation and licence
 
----
+Subedi RK. EpiModelConcepts. Zenodo. https://doi.org/10.5281/zenodo.20138553
 
-## Related tools
-
-- [EpiTables](https://rajsubediresearch.github.io/epitables/) — 2×2 table analysis, diagnostic accuracy, McNemar's test, single proportion CI
-- [Age Standardization Dashboard](https://rajsubediresearch.github.io/age-standardization-dashboard/) — direct and indirect standardization, SMR
-- [DAG Builder](https://rajsubediresearch.github.io/dag-builder/) — causal diagram editor, dagitty R code export
-
----
-
-## Citation
-
-Subedi, R. (2026). EpiModelConcepts: Interactive epidemic modeling concepts for teaching and research. Zenodo. https://doi.org/10.5281/zenodo.20138554
-
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20138554-blue)](https://doi.org/10.5281/zenodo.20138554)
-
----
-
-## License
-
-MIT
+MIT. Charts use [Plotly.js](https://plotly.com/javascript/) (MIT, in `js/vendor/`).
